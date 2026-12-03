@@ -1,0 +1,108 @@
+{
+  "sites": [
+    {
+      "id": "W",
+      "epoch": "a",
+      "height": "high",
+      "scope": "ridge"
+    },
+    {
+      "id": "W",
+      "epoch": "b",
+      "height": "low",
+      "scope": "shelter"
+    },
+    {
+      "id": "N",
+      "epoch": "n",
+      "height": "low",
+      "scope": "west"
+    }
+  ],
+  "wind": [
+    {
+      "id": "m1",
+      "site": "W",
+      "epoch": "a",
+      "at": 10,
+      "peak": 16
+    },
+    {
+      "id": "m2",
+      "site": "W",
+      "epoch": "b",
+      "at": 17,
+      "peak": 4
+    },
+    {
+      "id": "m0",
+      "site": "W",
+      "epoch": "a",
+      "at": 12,
+      "peak": 18
+    }
+  ],
+  "gates": [
+    {
+      "id": "g1",
+      "path": "ridge",
+      "kind": "asked-close",
+      "at": 13
+    },
+    {
+      "id": "g2",
+      "path": "ridge",
+      "kind": "effective",
+      "at": 18
+    },
+    {
+      "id": "g3",
+      "path": "west",
+      "kind": "effective",
+      "open": true,
+      "at": 16
+    }
+  ],
+  "path": [
+    {
+      "id": "ridge",
+      "exits": [
+        "mid"
+      ],
+      "limit": 11
+    },
+    {
+      "id": "west",
+      "exits": [
+        "base"
+      ],
+      "limit": 10
+    }
+  ],
+  "visits": [
+    {
+      "id": "s1",
+      "kind": "entered",
+      "group": "G",
+      "path": "ridge",
+      "at": 8
+    },
+    {
+      "id": "s2",
+      "kind": "taken",
+      "group": "G",
+      "exit": "mid",
+      "at": 20
+    }
+  ],
+  "exitLimits": [
+    {
+      "exit": "mid",
+      "slots": 2
+    },
+    {
+      "exit": "base",
+      "slots": 4
+    }
+  ]
+}
