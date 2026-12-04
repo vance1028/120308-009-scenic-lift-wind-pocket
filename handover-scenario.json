@@ -1,0 +1,142 @@
+{
+  "slots": [
+    {
+      "id": "return",
+      "owner": "A",
+      "size": 6,
+      "agreedExit": "J",
+      "deadline": 23
+    },
+    {
+      "id": "entry",
+      "owner": "B",
+      "size": 5,
+      "agreedExit": "J",
+      "deadline": 24,
+      "rerouteAllowed": true
+    },
+    {
+      "id": "J-slot",
+      "capacity": 6,
+      "span": [
+        18,
+        24
+      ]
+    },
+    {
+      "id": "K-slot",
+      "capacity": 5,
+      "span": [
+        20,
+        26
+      ],
+      "staffConfirmed": true
+    }
+  ],
+  "prefix": [
+    {
+      "kind": "entered",
+      "owner": "A",
+      "route": "ridge",
+      "at": 15
+    },
+    {
+      "kind": "observed-wind",
+      "exposedSegment": "ridge",
+      "incompatible": true,
+      "at": 18
+    },
+    {
+      "kind": "barrier-placed",
+      "route": "ridge",
+      "at": 18
+    },
+    {
+      "kind": "reachable-verified",
+      "from": "platform",
+      "to": "J",
+      "at": 19
+    },
+    {
+      "kind": "reachable-verified",
+      "from": "sheltered",
+      "to": "J",
+      "at": 19
+    },
+    {
+      "kind": "reachable-verified",
+      "from": "sheltered",
+      "to": "K",
+      "at": 19
+    },
+    {
+      "kind": "still-near-platform",
+      "owner": "A",
+      "at": 19
+    }
+  ],
+  "branches": [
+    [
+      {
+        "kind": "reroute-accepted",
+        "owner": "B",
+        "exit": "K",
+        "at": 20
+      },
+      {
+        "kind": "taken",
+        "owner": "A",
+        "exit": "J",
+        "size": 6,
+        "at": 22
+      },
+      {
+        "kind": "taken",
+        "owner": "B",
+        "exit": "K",
+        "size": 5,
+        "at": 24
+      },
+      {
+        "kind": "new-visit-asked",
+        "id": "C",
+        "exit": "J",
+        "at": 24
+      }
+    ],
+    [
+      {
+        "kind": "hold-notice-received",
+        "owner": "B",
+        "exit": "J",
+        "at": 20
+      },
+      {
+        "kind": "taken",
+        "owner": "A",
+        "exit": "J",
+        "size": 6,
+        "at": 22
+      },
+      {
+        "kind": "same-exit-confirmed",
+        "owner": "B",
+        "exit": "J",
+        "at": 22
+      },
+      {
+        "kind": "taken",
+        "owner": "B",
+        "exit": "J",
+        "size": 5,
+        "at": 24
+      },
+      {
+        "kind": "new-visit-asked",
+        "id": "C",
+        "exit": "K",
+        "at": 24
+      }
+    ]
+  ]
+}
