@@ -1,36 +1,20 @@
 {
   "slots": [
     {
-      "id": "return",
-      "owner": "A",
-      "size": 6,
-      "agreedExit": "J",
-      "deadline": 23
+      "id": "A-J",
+      "through": 23,
+      "places": 6
     },
     {
-      "id": "entry",
-      "owner": "B",
-      "size": 5,
-      "agreedExit": "J",
-      "deadline": 24,
-      "rerouteAllowed": true
+      "id": "B-original-cutoff",
+      "beforeStrict": 23,
+      "places": 5
     },
     {
-      "id": "J-slot",
-      "capacity": 6,
-      "span": [
-        18,
-        24
-      ]
-    },
-    {
-      "id": "K-slot",
-      "capacity": 5,
-      "span": [
-        20,
-        26
-      ],
-      "staffConfirmed": true
+      "id": "C-K",
+      "from": 21,
+      "through": 23,
+      "places": 5
     }
   ],
   "prefix": [
@@ -114,21 +98,20 @@
         ],
         [
           26,
-          "P-next-capacity-after-C-actual-release",
+          "P-actually-received-after-C-pickup",
           "crew-K",
-          "P"
+          "P",
+          {
+            "receipt": "K-P-26",
+            "size": 5,
+            "inspection": "route-25"
+          }
         ]
       ],
       "expected": "B 替代接回要先处理 C 原承诺，C 的新窗又改变 P 下一次可接回时间，巡查变化能阻止许可。"
     },
     {
       "observed": [
-        [
-          21,
-          "C-actually-received",
-          "crew-K",
-          "C"
-        ],
         [
           21,
           "B-signs-to-wait-for-J",
@@ -143,7 +126,19 @@
           22,
           "P-awaits-K-previous-physical-release",
           "P",
-          "K"
+          "K",
+          {
+            "orderAt22": 1
+          }
+        ],
+        [
+          22,
+          "C-actually-received-after-P-request",
+          "crew-K",
+          "C",
+          {
+            "orderAt22": 2
+          }
         ],
         [
           24,
@@ -180,7 +175,8 @@
         24,
         26
       ],
-      "canGoKIfConfirmed": true
+      "canGoKIfConfirmed": true,
+      "confirmedBeforeStrict": 23
     },
     "C": {
       "size": 5,
@@ -195,12 +191,17 @@
     },
     "J": {
       "capacity": 6,
-      "opensAgainAfterAActualReleaseAt": 23
+      "opensAgainAfterAActualReleaseAt": 23,
+      "minimumCheckInAfterActualReleaseMinutes": 1
     },
     "K": {
       "capacity": 5,
       "staffReceiptRequired": true,
-      "laterReopensAt": 25
+      "laterReopensAt": 25,
+      "slotPath": "one group in waiting or on inbound grounds until actual signed pickup",
+      "earliestReopenAfterCReceipt": 23,
+      "unlessRebookedCProtectedThrough22": true,
+      "subsequentCommitmentProtectUntilReceipt": true
     },
     "inspectionAt24": {
       "effectiveChangedFrom": "sheltered-2 permitted",
@@ -225,7 +226,12 @@
       22,
       "new-pickup-request",
       "P",
-      "K"
+      "K",
+      {
+        "size": 5,
+        "approvedEarlierBy": "K-station-if-empty",
+        "mustHoldIfCurrentGroupStillAtK": true
+      }
     ],
     [
       23,
