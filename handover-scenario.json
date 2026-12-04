@@ -76,67 +76,187 @@
     }
   ],
   "branches": [
+    {
+      "observed": [
+        [
+          20,
+          "C-accepts-later-pickup",
+          "C",
+          "K",
+          [
+            25,
+            26
+          ]
+        ],
+        [
+          21,
+          "B-formal-reroute-receipt",
+          "B",
+          "K"
+        ],
+        [
+          22,
+          "B-actually-received",
+          "crew-K",
+          "B"
+        ],
+        [
+          24,
+          "repeat-held-for-inspection",
+          "P",
+          "K"
+        ],
+        [
+          25,
+          "C-actually-received",
+          "crew-K",
+          "C"
+        ],
+        [
+          26,
+          "P-next-capacity-after-C-actual-release",
+          "crew-K",
+          "P"
+        ]
+      ],
+      "expected": "B 替代接回要先处理 C 原承诺，C 的新窗又改变 P 下一次可接回时间，巡查变化能阻止许可。"
+    },
+    {
+      "observed": [
+        [
+          21,
+          "C-actually-received",
+          "crew-K",
+          "C"
+        ],
+        [
+          21,
+          "B-signs-to-wait-for-J",
+          "B",
+          "J",
+          [
+            24,
+            26
+          ]
+        ],
+        [
+          22,
+          "P-awaits-K-previous-physical-release",
+          "P",
+          "K"
+        ],
+        [
+          24,
+          "B-actually-received",
+          "crew-J",
+          "B"
+        ],
+        [
+          24,
+          "repeat-held-for-inspection",
+          "P",
+          "K"
+        ],
+        [
+          25,
+          "P-actually-received-with-new-inspection",
+          "crew-K",
+          "P"
+        ]
+      ],
+      "expected": "C 原窗实接，B 只能等 J 实空并签改约；巡查重新确认后，K 能给 P 实办。"
+    }
+  ],
+  "sharedOperationalFacts": {
+    "A": {
+      "size": 6,
+      "heldJUntilPickup": true,
+      "pickupAt": 23
+    },
+    "B": {
+      "size": 5,
+      "confirmedBefore": 23,
+      "canRebookJ": [
+        24,
+        26
+      ],
+      "canGoKIfConfirmed": true
+    },
+    "C": {
+      "size": 5,
+      "KConfirmed": [
+        21,
+        23
+      ],
+      "canRebookK": [
+        25,
+        26
+      ]
+    },
+    "J": {
+      "capacity": 6,
+      "opensAgainAfterAActualReleaseAt": 23
+    },
+    "K": {
+      "capacity": 5,
+      "staffReceiptRequired": true,
+      "laterReopensAt": 25
+    },
+    "inspectionAt24": {
+      "effectiveChangedFrom": "sheltered-2 permitted",
+      "temporarilyClosed": "sheltered-2",
+      "reverifiedEntranceAt": 25
+    }
+  },
+  "commonFollowup": [
     [
-      {
-        "kind": "reroute-accepted",
-        "owner": "B",
-        "exit": "K",
-        "at": 20
-      },
-      {
-        "kind": "taken",
-        "owner": "A",
-        "exit": "J",
-        "size": 6,
-        "at": 22
-      },
-      {
-        "kind": "taken",
-        "owner": "B",
-        "exit": "K",
-        "size": 5,
-        "at": 24
-      },
-      {
-        "kind": "new-visit-asked",
-        "id": "C",
-        "exit": "J",
-        "at": 24
-      }
+      21,
+      "B-checks-arrival-before-original-deadline",
+      "B",
+      "J/K"
     ],
     [
-      {
-        "kind": "hold-notice-received",
-        "owner": "B",
-        "exit": "J",
-        "at": 20
-      },
-      {
-        "kind": "taken",
-        "owner": "A",
-        "exit": "J",
-        "size": 6,
-        "at": 22
-      },
-      {
-        "kind": "same-exit-confirmed",
-        "owner": "B",
-        "exit": "J",
-        "at": 22
-      },
-      {
-        "kind": "taken",
-        "owner": "B",
-        "exit": "J",
-        "size": 5,
-        "at": 24
-      },
-      {
-        "kind": "new-visit-asked",
-        "id": "C",
-        "exit": "K",
-        "at": 24
-      }
+      21,
+      "C-arrives-for-confirmed-slot",
+      "C",
+      "K"
+    ],
+    [
+      22,
+      "new-pickup-request",
+      "P",
+      "K"
+    ],
+    [
+      23,
+      "A-physically-received",
+      "crew-J",
+      "A"
+    ],
+    [
+      24,
+      "inspection-suspends-sheltered2",
+      "inspector",
+      "route"
+    ],
+    [
+      24,
+      "repeat-independent-entry",
+      "P",
+      "K"
+    ],
+    [
+      25,
+      "confirmed-independent-route-restored",
+      "inspector",
+      "route"
+    ],
+    [
+      25,
+      "same-repeat-request",
+      "P",
+      "K"
     ]
-  ]
+  ],
+  "sampleFormat": "每组分别重放共同前序和 commonFollowup，observed 是该次现场、实物或电子签收凭据。数组依次为时间、动作、来源、对象和可选凭据。"
 }
