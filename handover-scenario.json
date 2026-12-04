@@ -70,13 +70,31 @@
           [
             25,
             26
-          ]
+          ],
+          {
+            "old": "C-K-[21,23]",
+            "new": "C-K-[25,26]",
+            "acceptedBy": "C",
+            "releasesOldAt": 20,
+            "newReceipt": "C-K-move-20"
+          }
+        ],
+        [
+          21,
+          "C-early-checkin-kept-outside-receiving-zone",
+          "crew-K",
+          "C",
+          "C-K-move-20"
         ],
         [
           21,
           "B-formal-reroute-receipt",
           "B",
-          "K"
+          "K",
+          {
+            "slotProof": "C-K-original-released-20",
+            "actualCapacity": 5
+          }
         ],
         [
           22,
@@ -94,7 +112,11 @@
           25,
           "C-actually-received",
           "crew-K",
-          "C"
+          "C",
+          {
+            "actualReleaseAt": 25,
+            "resetEnds": 26
+          }
         ],
         [
           26,
@@ -137,7 +159,9 @@
           "crew-K",
           "C",
           {
-            "orderAt22": 2
+            "orderAt22": 2,
+            "actualReleaseAt": 22,
+            "resetEnds": 23
           }
         ],
         [
@@ -201,7 +225,10 @@
       "slotPath": "one group in waiting or on inbound grounds until actual signed pickup",
       "earliestReopenAfterCReceipt": 23,
       "unlessRebookedCProtectedThrough22": true,
-      "subsequentCommitmentProtectUntilReceipt": true
+      "subsequentCommitmentProtectUntilReceipt": true,
+      "rebookingReleasesOriginalPromiseOnlyWhenNewReceiptAccepted": true,
+      "actualReceiptClearsPhysicalOccupancyButOneMinuteStationResetIsRequired": true,
+      "arrivalsOutsideConfirmedWindowsWaitOutsideReceivingZone": true
     },
     "inspectionAt24": {
       "effectiveChangedFrom": "sheltered-2 permitted",
@@ -261,8 +288,18 @@
       25,
       "same-repeat-request",
       "P",
-      "K"
+      "K",
+      {
+        "sameRequest": "P-K",
+        "afterInspectionState": "verified independent route",
+        "capacityCheckNeeded": true
+      }
     ]
   ],
-  "sampleFormat": "每组分别重放共同前序和 commonFollowup，observed 是该次现场、实物或电子签收凭据。数组依次为时间、动作、来源、对象和可选凭据。"
+  "sampleFormat": "每组分别重放共同前序和 commonFollowup，observed 是该次现场、实物或电子签收凭据。数组依次为时间、动作、来源、对象和可选凭据。",
+  "contractChecks": [
+    "接受原请求会生成可凭接回岗位查询的预约，单纯回放来件不产生预约。场景中的旧预约和改约回执应能从同一个查询入口独立读取。",
+    "代入 K 原位释放、人员实接和岗位最短复位时间，重复受理 P，核对现场巡查变化前后的答复与实际接回资格。",
+    "复用同一套设备终端，另以人员规模和回接窗口不同的新一组来件办预约、改约、巡查收紧、巡查恢复及实接，既有实际接回不得随新条件回写。"
+  ]
 }
